@@ -1,0 +1,145 @@
+{
+  "inputs": [
+    {
+      "type": "tel",
+      "name": "",
+      "id": "",
+      "placeholder": "",
+      "cls": "textStyle_body_regular font-normal leading-[150%] flex h-12 w-full rounded-lg bo",
+      "autocomplete": "tel",
+      "ariaLabel": null,
+      "maxLength": -1,
+      "value": "+380"
+    },
+    {
+      "type": "password",
+      "name": "password",
+      "id": "_R_jdbsnpd5spfjb_",
+      "placeholder": "",
+      "cls": "textStyle_body_regular font-normal leading-[150%] flex h-12 w-full rounded-lg bo",
+      "autocomplete": "new-password",
+      "ariaLabel": null,
+      "maxLength": -1,
+      "value": ""
+    },
+    {
+      "type": "password",
+      "name": "confirmPassword",
+      "id": "_R_4dbsnpd5spfjb_",
+      "placeholder": "",
+      "cls": "textStyle_body_regular font-normal leading-[150%] flex h-12 w-full rounded-lg bo",
+      "autocomplete": "",
+      "ariaLabel": null,
+      "maxLength": -1,
+      "value": ""
+    },
+    {
+      "type": "text",
+      "name": "referralCode",
+      "id": "_R_ldbsnpd5spfjb_",
+      "placeholder": "",
+      "cls": "textStyle_body_regular font-normal leading-[150%] flex h-12 w-full rounded-lg bo",
+      "autocomplete": "new-password",
+      "ariaLabel": null,
+      "maxLength": -1,
+      "value": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "",
+      "id": "",
+      "placeholder": "",
+      "cls": "",
+      "autocomplete": "",
+      "ariaLabel": null,
+      "maxLength": -1,
+      "value": "on"
+    }
+  ],
+  "iti": {
+    "wrapperFound": false,
+    "flagContainer": false,
+    "searchInput": false,
+    "globalsFound": false,
+    "instanceCount": 0,
+    "itiIds": [],
+    "selectedDialCode": ""
+  },
+  "vueTelInput": false,
+  "reactTelInput": false,
+  "phoneInputLib": true,
+  "tabs": [
+    {
+      "text": "Sign up",
+      "cls": "text-heading-h1 leading-[120%] font-bold mb-4 tablet:mb-5 te",
+      "tag": "H2"
+    },
+    {
+      "text": "EmailPhone number",
+      "cls": "p-1 rounded-lg bg-bg-primary flex tablet:w-max ",
+      "tag": "UL"
+    },
+    {
+      "text": "Email",
+      "cls": "px-3 py-[0.38rem] min-w-[6rem] w-full tablet:w-max flex text",
+      "tag": "LI"
+    },
+    {
+      "text": "Phone number",
+      "cls": "px-3 py-[0.38rem] min-w-[6rem] w-full tablet:w-max flex text",
+      "tag": "LI"
+    },
+    {
+      "text": "Create an account",
+      "cls": "items-center group relative justify-center gap-2 whitespace-",
+      "tag": "BUTTON"
+    },
+    {
+      "text": "Continue with Google",
+      "cls": "group relative justify-center whitespace-nowrap rounded-lg t",
+      "tag": "BUTTON"
+    }
+  ],
+  "buttons": [
+    {
+      "text": "UA",
+      "type": "button",
+      "cls": "items-center group relative justify-center whitespace-nowrap",
+      "id": ""
+    },
+    {
+      "text": "on",
+      "type": "button",
+      "cls": "peer group data-[state=checked]:border-accent-secondary hove",
+      "id": ""
+    },
+    {
+      "text": "Create an account",
+      "type": "submit",
+      "cls": "items-center group relative justify-center gap-2 whitespace-",
+      "id": ""
+    },
+    {
+      "text": "Continue with Google",
+      "type": "button",
+      "cls": "group relative justify-center whitespace-nowrap rounded-lg t",
+      "id": ""
+    }
+  ],
+  "captcha": {
+    "recaptchaV2": true,
+    "recaptchaV3": true,
+    "hcaptcha": false,
+    "turnstile": false
+  },
+  "forms": [
+    {
+      "id": "",
+      "action": "https://app.miex.one/en/sign-up?type=phone",
+      "method": "get",
+      "cls": "laptop:max-w-119.5 m-auto w-full"
+    }
+  ],
+  "url": "https://app.miex.one/en/sign-up?type=phone",
+  "title": "Sign up | Miex"
+}

@@ -1,0 +1,59 @@
+version: "3.8"
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      # Easy switch to cloud db -> just replace DATABASE_URL (e.g. postgres://user:pass@host/db)
+      - DATABASE_URL=sqlite:////app/db.sqlite3
+      - DEBUG=True
+      - ALLOWED_HOSTS=localhost,127.0.0.1,backend
+      - CORS_ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+      - PLAYWRIGHT_HEADLESS=True
+      # PUT YOUR API KEYS HERE FOR CAPTCHA SOLVING
+      - TWOCAPTCHA_API_KEY=${TWOCAPTCHA_API_KEY:-}
+      - CAPSOLVER_API_KEY=${CAPSOLVER_API_KEY:-}
+    volumes:
+      - ./backend:/app          # live code mount — restart container to pick up changes
+      - /app/__pycache__        # exclude pycache from mount
+    depends_on:
+      - redis
+    # Entrypoint script will run makemigrations, then execute this:
+    command: ["daphne", "-b", "0.0.0.0", "-p", "8000", "core.asgi:application"]
+
+  celery:
+    build:
+      context: ./backend
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - DATABASE_URL=sqlite:////app/db.sqlite3
+      - DEBUG=True
+      - PLAYWRIGHT_HEADLESS=True
+      - TWOCAPTCHA_API_KEY=${TWOCAPTCHA_API_KEY:-}
+      - CAPSOLVER_API_KEY=${CAPSOLVER_API_KEY:-}
+    volumes:
+      - ./backend:/app          # live code mount — restart container to pick up changes
+      - /app/__pycache__        # exclude pycache from mount
+    depends_on:
+      - redis
+      - backend
+    command: ["celery", "-A", "core", "worker", "-l", "info", "--concurrency=1"]
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+      - NEXT_PUBLIC_WS_URL=ws://localhost:8000
+    depends_on:
+      - backend

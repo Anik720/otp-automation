@@ -1,0 +1,1 @@
+{"error": "Page.goto: Navigation to \"https://www.italki.com/\" is interrupted by another navigation to \"https://www.sitickets.com/my-account/profile\"\nCall log:\n  - navigating to \"https://www.italki.com/\", waiting until \"domcontentloaded\"\n", "url": "https://www.italki.com/"}
